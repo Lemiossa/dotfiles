@@ -15,6 +15,7 @@ au BufRead,BufNewFile *.asm,*.ASM set ft=nasm
 " Plugins
 call plug#begin() 
 
+Plug 'catppuccin/vim'
 Plug 'jiangmiao/auto-pairs'
 Plug 'itchyny/lightline.vim'
 Plug 'preservim/nerdtree'
@@ -31,9 +32,9 @@ call plug#end()
 
 set termguicolors
 set background=dark
-colorscheme catppuccin
+colorscheme catppuccin_mocha
 
-let g:lightline = { 'colorscheme': 'catppuccin' }
+let g:lightline = { 'colorscheme': 'catppuccin_mocha' }
 
 " Auto-pares
 au FileType c,cpp,javascript let b:AutoPairs = AutoPairsDefine({'/*':'*/'})
