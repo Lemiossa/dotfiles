@@ -95,33 +95,33 @@ unsigned int tabspaces = 8;
 
 /* Terminal colors (16 first used in escape sequence) */
 static const char *colorname[] = {
-	/* 8 cores normais - Catppuccin Mocha */
-	"#45475a", /* black  */
-	"#f38ba8", /* red    */
-	"#a6e3a1", /* green  */
-	"#f9e2af", /* yellow */
-	"#89b4fa", /* blue   */
-	"#cba6f7", /* magenta*/
-	"#94e2d5", /* cyan   */
-	"#cdd6f4", /* white  */
+	/* 8 cores normais - Nord */
+	"#3b4252", /* black   nord1  */
+	"#bf616a", /* red     nord11 */
+	"#a3be8c", /* green   nord14 */
+	"#ebcb8b", /* yellow  nord13 */
+	"#81a1c1", /* blue    nord9  */
+	"#b48ead", /* magenta nord15 */
+	"#88c0d0", /* cyan    nord8  */
+	"#d8dee9", /* white   nord4  */
 
-	/* 8 cores brilhantes */
-	"#585b70", /* black  */
-	"#f38ba8", /* red    */
-	"#a6e3a1", /* green  */
-	"#f9e2af", /* yellow */
-	"#89b4fa", /* blue   */
-	"#f5c2e7", /* magenta*/
-	"#94e2d5", /* cyan   */
-	"#cdd6f4", /* white  */
+	/* 8 cores brilhantes - Nord */
+	"#4c566a", /* black   nord3  */
+	"#bf616a", /* red     nord11 */
+	"#a3be8c", /* green   nord14 */
+	"#ebcb8b", /* yellow  nord13 */
+	"#5e81ac", /* blue    nord10 */
+	"#b48ead", /* magenta nord15 */
+	"#8fbcbb", /* cyan    nord7  */
+	"#eceff4", /* white   nord6  */
 
 	[255] = 0,
 
 	/* cores adicionais usadas por DefaultXX */
-	"#cba6f7", /* 256: cursor */
-	"#f5c2e7", /* 257: cursor reverso */
-	"#cdd6f4", /* 258: foreground */
-	"#1e1e2e", /* 259: background */
+	"#88c0d0", /* 256: cursor */
+	"#b48ead", /* 257: cursor reverso */
+	"#d8dee9", /* 258: foreground */
+	"#2e3440", /* 259: background */
 };
 
 

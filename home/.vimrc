@@ -15,7 +15,7 @@ au BufRead,BufNewFile *.asm,*.ASM set ft=nasm
 " Plugins
 call plug#begin() 
 
-Plug 'catppuccin/vim'
+Plug 'nordtheme/vim'
 Plug 'jiangmiao/auto-pairs'
 Plug 'itchyny/lightline.vim'
 Plug 'preservim/nerdtree'
@@ -32,9 +32,10 @@ call plug#end()
 
 set termguicolors
 set background=dark
-colorscheme catppuccin_mocha
+colorscheme nord
 
-let g:lightline = { 'colorscheme': 'catppuccin_mocha' }
+" O tema Nord já traz um colorscheme lightline com o mesmo nome.
+let g:lightline = { 'colorscheme': 'nord' }
 
 " Auto-pares
 au FileType c,cpp,javascript let b:AutoPairs = AutoPairsDefine({'/*':'*/'})

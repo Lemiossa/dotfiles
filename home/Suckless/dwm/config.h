@@ -1,6 +1,6 @@
 /* See LICENSE file for copyright and license details. */
 
-/* Catppuccin Mocha */
+/* Nord */
 static const unsigned int borderpx  = 2;        /* borda das janelas */
 static const unsigned int snap      = 32;
 static const unsigned int gappih    = 12;       /* gap horizontal interno */
@@ -16,18 +16,19 @@ static const char *fonts[]          = {
 };
 static const char dmenufont[]       = "JetBrainsMono Nerd Font:size=10";
 
-static const char col_base[]        = "#1e1e2e";
-static const char col_mantle[]      = "#181825";
-static const char col_surface0[]    = "#313244";
-static const char col_surface1[]    = "#45475a";
-static const char col_overlay0[]    = "#6c7086";
-static const char col_text[]        = "#cdd6f4";
-static const char col_mauve[]       = "#cba6f7";
-static const char col_pink[]        = "#f5c2e7";
+/* Nord: polar night (fundo/borda), snow storm (texto) e frost (destaque) */
+static const char col_nord0[]       = "#2e3440";
+static const char col_nord1[]       = "#3b4252";
+static const char col_nord2[]       = "#434c5e";
+static const char col_nord3[]       = "#4c566a";
+static const char col_nord4[]       = "#d8dee9";
+static const char col_nord8[]       = "#88c0d0";
+static const char col_nord10[]      = "#5e81ac";
+static const char col_nord15[]      = "#b48ead";
 static const char *colors[][3]      = {
-	/*               fg         bg         border   */
-	[SchemeNorm] = { col_text,  col_base,  col_surface1 },
-	[SchemeSel]  = { col_base,  col_mauve, col_mauve },
+	/*               fg          bg          border     */
+	[SchemeNorm] = { col_nord4,  col_nord0,  col_nord3 },
+	[SchemeSel]  = { col_nord0,  col_nord8,  col_nord8 },
 };
 
 /* tagging */
@@ -70,7 +71,7 @@ static const Layout layouts[] = {
 
 /* commands */
 static char dmenumon[2] = "0"; /* componente de dmenucmd, manipulado por spawn() */
-static const char *dmenucmd[] = { "dmenu_run", "-m", dmenumon, "-fn", dmenufont, "-nb", col_base, "-nf", col_text, "-sb", col_mauve, "-sf", col_base, NULL };
+static const char *dmenucmd[] = { "dmenu_run", "-m", dmenumon, "-fn", dmenufont, "-nb", col_nord0, "-nf", col_nord4, "-sb", col_nord8, "-sf", col_nord0, NULL };
 static const char *termcmd[]  = { "st", NULL };
 
 static const Key keys[] = {

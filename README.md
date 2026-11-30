@@ -83,7 +83,8 @@ qualquer distro.
 
 ## Wallpaper
 
-O fundo é carregado de `~/.local/share/wallpaper` pelo autostart do dwm.
+O fundo padrão é `nord.png` (guardado em `~/Pictures/wallpapers/` e instalado
+como `~/.local/share/wallpaper`, que é carregado pelo autostart do dwm).
 Para trocar:
 ```sh
 set-wallpaper /caminho/para/imagem.png
@@ -164,17 +165,17 @@ Gimp, Pavucontrol, Nm-connection-editor, feh e Qemu (i386).
 
 ## Aparência
 
-Tema Catppuccin Mocha, fonte JetBrainsMono Nerd Font, borda de 2px, gaps de 12px e área principal com 52% da largura.
+Tema Nord, fonte JetBrainsMono Nerd Font, borda de 2px, gaps de 12px e área
+principal com 52% da largura. A paleta também é usada no st, no prompt do bash,
+no ncmpcpp e no vim (tema `nord`, com o mesmo colorscheme no lightline).
 
 A barra do dwmblocks usa o patch status2d: cada bloco tem fundo em uma cor de
-destaque diferente (mauve, green, blue, yellow, teal e peach) e texto escuro
-(`#11111b`), como um "chip". As cores ficam em
-`home/Suckless/dwmblocks/blocks.def.h`, no prefixo `^b#...^^c#...^` de cada
-bloco; `^d^` no separador volta às cores normais da barra. Cada script termina
-com um espaço na cor do bloco, antes do `^d^`, para dar o mesmo respiro à
-direita.
-
-![Barra do dwm com os blocos coloridos](docs/images/dwm-desktop.png)
+destaque diferente (purple `#b48ead`, green `#a3be8c`, blue `#5e81ac`, yellow
+`#ebcb8b`, teal `#8fbcbb` e orange `#d08770`) e texto escuro (`#2e3440`), como
+um "chip". As cores ficam em `home/Suckless/dwmblocks/blocks.def.h`, no prefixo
+`^b#...^^c#...^` de cada bloco; `^d^` no separador volta às cores normais da
+barra. Cada script termina com um espaço na cor do bloco, antes do `^d^`, para
+dar o mesmo respiro à direita.
 
 ## Patches do dwm
 
@@ -188,8 +189,9 @@ Este repositório inclui ou depende de material de outros autores:
 
 | Item | Origem | Uso |
 |---|---|---|
-| Wallpaper padrão (`Cloudsnight.jpg`, instalado como `~/.local/share/wallpaper`) | [catppuccin/wallpapers](https://github.com/catppuccin/wallpapers) | Fundo de tela padrão. Licença MIT: [licenses/catppuccin-wallpapers.LICENSE](licenses/catppuccin-wallpapers.LICENSE) |
-| Paleta Catppuccin Mocha | [catppuccin](https://github.com/catppuccin/catppuccin) | Cores do dwm, st e demais programas |
+| Wallpaper padrão (`nord.png`, instalado como `~/.local/share/wallpaper`) | fornecido pelo usuário | Fundo de tela padrão. |
+| Paleta Nord | [nordtheme/nord](https://github.com/nordtheme/nord) | Cores do dwm, st, dwmblocks, bash, ncmpcpp e demais programas. Licença MIT: [licenses/nord.LICENSE](licenses/nord.LICENSE) |
+| Tema Nord para vim | [nordtheme/vim](https://github.com/nordtheme/vim) | Syntax highlighting e statusline (via vim-plug). |
 | dwm, st, dmenu | [suckless.org](https://suckless.org) | Gerenciador de janelas, terminal e launcher |
 | dwmblocks | (link do fork que você usa) | Barra de status |
 | Patches: autostart, vanitygaps, dwm-dir | [dwm.suckless.org/patches](https://dwm.suckless.org/patches/) | Ver a seção "Patches do dwm" |

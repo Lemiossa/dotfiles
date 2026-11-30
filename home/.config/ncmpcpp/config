@@ -1,31 +1,32 @@
-# ncmpcpp - aparência Catppuccin Mocha
+# ncmpcpp - aparência Nord
 # Somente opções visuais. O restante usa os padrões do ncmpcpp.
+# As cores por nome usam a paleta Nord definida no config.h do st.
 
 colors_enabled = yes
 
 # Janelas
-main_window_color = 255
-header_window_color = 141
-window_border_color = 239
-alternative_ui_separator_color = 239:b
+main_window_color = white
+header_window_color = magenta
+window_border_color = blue
+alternative_ui_separator_color = blue
 
 # Barra de progresso
-progressbar_color = 62:b
-progressbar_elapsed_color = 141:b
+progressbar_color = blue
+progressbar_elapsed_color = magenta:b
 progressbar_look = "─╼"
 
 # Status e estados
-statusbar_color = 255
-statusbar_time_color = 141:b
-player_state_color = 141:b
-state_line_color = 62
-state_flags_color = 141:b
-volume_color = 141
-empty_tag_color = 62
+statusbar_color = white
+statusbar_time_color = magenta:b
+player_state_color = magenta:b
+state_line_color = blue
+state_flags_color = magenta:b
+volume_color = magenta
+empty_tag_color = blue
 
 # Destaques
-color1 = 255
-color2 = 117
+color1 = white
+color2 = cyan
 
 # Visualizador
-visualizer_color = 141, 213, 84, 117, 215, 203, 255
+visualizer_color = magenta, green, cyan, yellow, white, cyan, green, magenta
