@@ -19,5 +19,5 @@ if [ -r "$bat/capacity" ]; then
         *)    printf '%s󰁹 %s%% ' "$chip" "$cap" ;;
     esac
 else
-    printf '%s󰁹 N/A ' "$chip"
+    printf '%s 󰁹 N/A ' "$chip"
 fi

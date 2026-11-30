@@ -39,4 +39,4 @@ else
 fi
 
 [ -n "$mem" ] || mem='?'
-printf '%s %s%% ' "$chip" "$mem"
+printf '%s  %s%% ' "$chip" "$mem"

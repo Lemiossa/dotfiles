@@ -32,17 +32,17 @@ for d in /sys/class/net/*; do
 done
 
 if [ -n "$eth" ]; then
-    printf '%s󰈀 ' "$chip"
+    printf '%s 󰈀 ' "$chip"
 elif [ -n "$wifi" ]; then
     ssid=$(iw dev "$wifi" link 2>/dev/null | sed -n 's/^[[:space:]]*SSID: //p')
     [ -z "$ssid" ] && ssid=$(iwgetid -r "$wifi" 2>/dev/null)
     if [ -n "$ssid" ]; then
-        printf '%s󰤨 %s ' "$chip" "$(mask "$ssid")"
+        printf '%s 󰤨 %s ' "$chip" "$(mask "$ssid")"
     else
-        printf '%s󰤨 ' "$chip"
+        printf '%s 󰤨 ' "$chip"
     fi
 elif [ "$haswifi" = 1 ]; then
-    printf '%s󰤯 ' "$chip"
+    printf '%s 󰤯 ' "$chip"
 else
-    printf '%s󰤭 ' "$chip"
+    printf '%s 󰤭 ' "$chip"
 fi
