@@ -170,12 +170,13 @@ principal com 52% da largura. A paleta também é usada no st, no prompt do bash
 no ncmpcpp e no vim (tema `nord`, com o mesmo colorscheme no lightline).
 
 A barra do dwmblocks usa o patch status2d: cada bloco tem fundo em uma cor de
-destaque diferente (purple `#b48ead`, green `#a3be8c`, blue `#5e81ac`, yellow
-`#ebcb8b`, teal `#8fbcbb` e orange `#d08770`) e texto escuro (`#2e3440`), como
-um "chip". As cores ficam em `home/Suckless/dwmblocks/blocks.def.h`, no prefixo
-`^b#...^^c#...^` de cada bloco; `^d^` no separador volta às cores normais da
-barra. Cada script termina com um espaço na cor do bloco, antes do `^d^`, para
-dar o mesmo respiro à direita.
+destaque diferente (purple, green, blue, yellow, teal e orange) e texto escuro,
+como um "chip". As cores ficam em `home/.config/dwmblocks/colors.conf`, com
+nomes genéricos (`COLOR_PURPLE`, `COLOR_GREEN`, ...); cada script faz o source
+desse arquivo e imprime o prefixo `^b#...^^c#...^`. `^d^` no separador volta às
+cores normais da barra. Para trocar o tema da barra, edite apenas o
+`colors.conf` — não é preciso recompilar o dwmblocks. Cada script termina com
+um espaço na cor do bloco, antes do `^d^`, para dar o mesmo respiro à direita.
 
 ## Patches do dwm
 

@@ -1,5 +1,7 @@
 #!/bin/sh
 # Mostra ethernet ou wifi
+. "$(dirname "$0")/../colors.conf"
+chip="^b${COLOR_TEAL}^^c${COLOR_DARK}^"
 
 # mostra os primeiros caracteres e troca o resto por '*'
 mask() {
@@ -30,17 +32,17 @@ for d in /sys/class/net/*; do
 done
 
 if [ -n "$eth" ]; then
-    printf '󰈀 '
+    printf '%s󰈀 ' "$chip"
 elif [ -n "$wifi" ]; then
     ssid=$(iw dev "$wifi" link 2>/dev/null | sed -n 's/^[[:space:]]*SSID: //p')
     [ -z "$ssid" ] && ssid=$(iwgetid -r "$wifi" 2>/dev/null)
     if [ -n "$ssid" ]; then
-        printf '󰤨 %s ' "$(mask "$ssid")"
+        printf '%s󰤨 %s ' "$chip" "$(mask "$ssid")"
     else
-        printf '󰤨 '
+        printf '%s󰤨 ' "$chip"
     fi
 elif [ "$haswifi" = 1 ]; then
-    printf '󰤯 '
+    printf '%s󰤯 ' "$chip"
 else
-    printf '󰤭 '
+    printf '%s󰤭 ' "$chip"
 fi

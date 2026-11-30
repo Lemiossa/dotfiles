@@ -1,15 +1,15 @@
-// Status do dwm via dwmblocks.
-// Cada bloco usa a sintaxe do patch status2d:
-//   ^b#RRGGBB^ = fundo, ^c#RRGGBB^ = texto, ^d^ = volta ao normal.
-// O foreground escuro é o "polar night" do Nord (#2e3440).
+// Status do dwmblocks via dwmblocks.
+// As cores dos chips vêm de ~/.config/dwmblocks/colors.conf: cada script
+// imprime o prefixo ^b#RRGGBB^^c#RRGGBB^ do status2d e termina com um espaço.
+// ^d^ no separador volta às cores normais da barra.
 static const Block blocks[] = {
 	/*Ícone*/                               /*Comando*/                                      /*Intervalo*/	/*Sinal*/
-	{"^b#b48ead^^c#2e3440^ ",               "$HOME/.config/dwmblocks/scripts/time.sh",        5,		0},
-	{"^b#a3be8c^^c#2e3440^ ",               "$HOME/.config/dwmblocks/scripts/cpu.sh",         5,		0},
-	{"^b#5e81ac^^c#2e3440^ ",               "$HOME/.config/dwmblocks/scripts/memory.sh",      10,		0},
-	{"^b#ebcb8b^^c#2e3440^ ",               "$HOME/.config/dwmblocks/scripts/volume.sh",      10,		0},
-	{"^b#8fbcbb^^c#2e3440^ ",               "$HOME/.config/dwmblocks/scripts/network.sh",     10,		0},
-	{"^b#d08770^^c#2e3440^ ",               "$HOME/.config/dwmblocks/scripts/battery.sh",     20,		0},
+	{"", "$HOME/.config/dwmblocks/scripts/time.sh",        5,		0},
+	{"", "$HOME/.config/dwmblocks/scripts/cpu.sh",         5,		0},
+	{"", "$HOME/.config/dwmblocks/scripts/memory.sh",      10,		0},
+	{"", "$HOME/.config/dwmblocks/scripts/volume.sh",      10,		0},
+	{"", "$HOME/.config/dwmblocks/scripts/network.sh",     10,		0},
+	{"", "$HOME/.config/dwmblocks/scripts/battery.sh",     20,		0},
 };
 
 // Cada script termina com um espaço na cor do bloco; o delim só volta

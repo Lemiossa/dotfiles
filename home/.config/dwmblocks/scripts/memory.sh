@@ -2,6 +2,8 @@
 # Percentual de memória em uso lido diretamente de /proc/meminfo.
 # Não depende de free(1) nem de awk: o formato do free muda entre versões
 # (buff/cache vs. available) e sistemas mínimos podem não ter nenhum dos dois.
+. "$(dirname "$0")/../colors.conf"
+chip="^b${COLOR_BLUE}^^c${COLOR_DARK}^"
 
 total= avail= memfree= buffers= cached= reclaimable= shmem=
 
@@ -37,4 +39,4 @@ else
 fi
 
 [ -n "$mem" ] || mem='?'
-printf ' %s%% ' "$mem"
+printf '%s %s%% ' "$chip" "$mem"
