@@ -1,0 +1,7 @@
+# Artefatos de compilação do suckless (não versionar)
+home/Suckless/*/*.o
+home/Suckless/*/dwm
+home/Suckless/*/dmenu
+home/Suckless/*/dwmblocks
+home/Suckless/dwmblocks/blocks.h
+*.rej

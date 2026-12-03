@@ -10,6 +10,9 @@ static const unsigned int gappov    = 12;       /* gap vertical externo */
 static       int smartgaps          = 0;        /* 1 = sem gap externo com uma janela só */
 static const int showbar            = 1;
 static const int topbar             = 1;
+
+/* status bar monitor (dwmblocks) — usado pelo patch statuscmd+status2d */
+#define STATUSBAR "dwmblocks"
 static const char *fonts[]          = {
 	"JetBrainsMono Nerd Font:size=10:antialias=true",
 	"Symbols Nerd Font:size=11:antialias=true",
@@ -133,6 +136,7 @@ static const Button buttons[] = {
 	{ ClkLtSymbol,          0,              Button1,        setlayout,      {0} },
 	{ ClkLtSymbol,          0,              Button3,        setlayout,      {.v = &layouts[4]} },
 	{ ClkWinTitle,          0,              Button2,        zoom,           {0} },
+	{ ClkStatusText,        0,              Button1,        sigstatusbar,   {.i = 5 } },
 	{ ClkStatusText,        0,              Button2,        spawn,          {.v = termcmd } },
 	{ ClkClientWin,         MODKEY,         Button1,        movemouse,      {0} },
 	{ ClkClientWin,         MODKEY,         Button2,        togglefloating, {0} },

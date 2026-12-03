@@ -1,0 +1,11 @@
+# Artefatos gerados pelo harness de teste (não versionar)
+__pycache__/
+*.pyc
+*.pyo
+
+# Rootfs espelhado (recriado a cada execução)
+rootfs/
+
+# Cache e relatórios de execução
+results/cache/
+results/report.json

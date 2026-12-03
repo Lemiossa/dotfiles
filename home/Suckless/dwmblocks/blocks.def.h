@@ -7,7 +7,7 @@ static const Block blocks[] = {
 	{"", "$HOME/.config/dwmblocks/scripts/time.sh",        5,		0},
 	{"", "$HOME/.config/dwmblocks/scripts/cpu.sh",         5,		0},
 	{"", "$HOME/.config/dwmblocks/scripts/memory.sh",      10,		0},
-	{"", "$HOME/.config/dwmblocks/scripts/volume.sh",      10,		0},
+	{"", "$HOME/.config/dwmblocks/scripts/volume.sh",      10,		5},
 	{"", "$HOME/.config/dwmblocks/scripts/network.sh",     10,		0},
 	{"", "$HOME/.config/dwmblocks/scripts/battery.sh",     20,		0},
 };
