@@ -6,6 +6,7 @@ Meus dotfiles para um setup X11 minimalista: **dwm**, **dmenu**, **st**, **slsta
 
 ```text
 home/
+├── .bashrc                             # Prompt: caminho em azul, '$' em verde
 ├── .vimrc                              # Vim básico (gruvbox + roxo, autoclose, indentação)
 ├── .xinitrc                            # Inicia slstatus e dwm via startx
 ├── .local/
@@ -123,6 +124,7 @@ Para trocar o wallpaper, substitua o arquivo em `~/Pictures/Wallpapers/` ou edit
 - **Gruvbox dark + roxo**: fundo `#282828`, texto `#ebdbb2`, cinza `#928374` e destaque em roxo `#d3869b` na janela selecionada, bordas e seleção do `dmenu`.
 - Para mudar o destaque, edite `col_purple` em `home/suckless/dwm/config.h` (mantido em sincronia com `config.def.h`), recompile com `sudo make clean install` e reinicie o `dwm`.
 - **Fonte**: `Terminess Nerd Font` em 16px no `dwm`, `dmenu` e `st`.
+- **Prompt**: `.bashrc` com `\w` em azul e `$` em verde, seguido de reset de cor.
 - **Vim**: `.vimrc` mínimo e sem plugins — cores gruvbox/roxo, `syntax on`, números de linha, indentação de 4 espaços e autoclose de `()`, `[]`, `{}`, `""` e `''` (sem duplicar o caractere de fechamento).
 
 ## Atalhos principais do dwm
