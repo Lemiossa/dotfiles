@@ -35,25 +35,15 @@ home/
 
 ### Forma rápida (script)
 
+**Antes de rodar, instale as dependências manualmente** (veja [Requisitos](#requisitos)): o script não usa gerenciador de pacotes.
+
 Dentro da raiz do repositório:
 
 ```sh
 ./install.sh
 ```
 
-**Antes de rodar, instale as dependências manualmente** (veja [Requisitos](#requisitos)): o script não usa gerenciador de pacotes e apenas instala os arquivos.
-
-Ele faz backup de `.vimrc`, `.xinitrc` e `autostart.sh` caso já existam, copia `home/` para `$HOME`, atualiza o cache de fontes e compila `dwm`, `dmenu`, `st` e `slstatus`.
-
-Opções:
-
-| Opção | Efeito |
-| --- | --- |
-| `--local` | Instala os programas em `$HOME/.local` sem `sudo` (adicione `$HOME/.local/bin` ao `PATH`) |
-| `--dry-run` | Mostra os comandos que seriam executados, sem alterar nada |
-| `-h`, `--help` | Mostra a ajuda |
-
-Exemplo para testar antes de instalar: `./install.sh --dry-run`.
+Ele copia `home/.` para `$HOME` e compila/instala `dwm`, `dmenu`, `st` e `slstatus` de `~/suckless` (pedindo `sudo` apenas para o `make install`). Se rodar com `sudo ./install.sh`, os arquivos ainda vão para o `$HOME` do seu usuário, não para `/root`.
 
 ### Passo a passo manual
 
