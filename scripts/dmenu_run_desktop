@@ -1,7 +1,7 @@
 #!/bin/sh
 # dmenu que também mostra aplicativos .desktop e executáveis do PATH.
 # Depende de j4-dmenu-desktop (opcional) e cai no dmenu_run normal.
-DMENU_OPTS="-i -nb #282828 -nf #ebdbb2 -sb #d3869b -sf #282828 -fn 'Terminess Nerd Font:pixelsize=16:antialias=true:autohint=true'"
+DMENU_OPTS="-i -nb #282828 -nf #ebdbb2 -sb #d3869b -sf #282828 -fn 'JetBrainsMono Nerd Font Mono:pixelsize=14:antialias=true:autohint=true'"
 
 if command -v j4-dmenu-desktop >/dev/null 2>&1; then
 	exec j4-dmenu-desktop --dmenu="dmenu $DMENU_OPTS" --term="st"

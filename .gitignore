@@ -1,0 +1,10 @@
+# Artefatos de compilação dos programas suckless
+*.o
+/dwm/dwm
+/dmenu/dmenu
+/dmenu/stest
+/st/st
+/slstatus/slstatus
+
+# Backups criados pelo install.sh
+*.bak

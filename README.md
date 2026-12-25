@@ -31,7 +31,7 @@ Tudo é ligado por **symlink**: você dá `git pull` no repositório e as mudan�
 ├── gtk/
 │   ├── settings.ini           # GTK 3
 │   └── .gtkrc-2.0             # GTK 2
-├── fonts/Terminess/           # Terminess Nerd Font
+├── fonts/JetBrainsMono/       # JetBrains Mono Nerd Font
 ├── wallpapers/                # great-wave-of-kanagawa-gruvbox.png
 └── install.sh                 # cria symlinks e compila suckless
 ```
@@ -58,7 +58,7 @@ Tudo é ligado por **symlink**: você dá `git pull` no repositório e as mudan�
 - [x] Tema GTK (`Gruvbox-Material-Dark` em `gtk/settings.ini` e `.gtkrc-2.0`)
 - [x] Tema de ícones (`Gruvbox-Material-Dark`)
 - [x] Cursor personalizado (`Adwaita`, 24px, via `Xresources`/GTK)
-- [x] Fontes (Terminess Nerd Font em dwm, dmenu, st, dunst, GTK e Xresources)
+- [x] Fontes (JetBrains Mono Nerd Font em dwm, dmenu, st, dunst, GTK e Xresources)
 - [x] Wallpaper (`feh` via `scripts/autostart.sh` / `scripts/wallpaper`)
 - [x] Cores do terminal (gruvbox dark em `st/config.h` e `x11/Xresources`)
 - [x] Transparência via compositor (`picom/picom.conf`)
