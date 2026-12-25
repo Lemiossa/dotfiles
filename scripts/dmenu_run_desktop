@@ -1,22 +1,29 @@
 #!/bin/sh
-# dmenu que também mostra aplicativos .desktop e executáveis do PATH.
-# Depende de j4-dmenu-desktop (opcional) e cai no dmenu_run normal.
-DMENU_OPTS="-i -nb #282828 -nf #ebdbb2 -sb #d3869b -sf #282828 -fn 'JetBrainsMono Nerd Font Mono:pixelsize=14:antialias=true:autohint=true'"
+# Launcher via dmenu (gruvbox/roxo). Mostra apps .desktop + executáveis do PATH.
+
+set -- -i -nb '#282828' -nf '#ebdbb2' -sb '#d3869b' -sf '#282828' \
+	-fn 'JetBrainsMono Nerd Font Mono:pixelsize=14:antialias=true:autohint=true'
 
 if command -v j4-dmenu-desktop >/dev/null 2>&1; then
-	exec j4-dmenu-desktop --dmenu="dmenu $DMENU_OPTS" --term="st"
+	exec j4-dmenu-desktop --dmenu="dmenu $*" --term='st'
 fi
 
-# Fallback: lista .desktop (Nome) + executáveis do PATH
+# Fallback: nomes dos .desktop (inclui ~/.local/share/applications) + PATH
 {
-	IFS=:
-	for dir in ${XDG_DATA_DIRS:-/usr/local/share:/usr/share} $HOME/.local/share; do
-		[ -d "$dir/applications" ] || continue
-		for f in "$dir"/applications/*.desktop; do
+	for dir in \
+		"$HOME/.local/share/applications" \
+		/usr/local/share/applications \
+		/usr/share/applications
+	do
+		[ -d "$dir" ] || continue
+		for f in "$dir"/*.desktop; do
 			[ -f "$f" ] || continue
-			name=$(grep -m1 '^Name=' "$f" | cut -d= -f2-)
+			name=$(grep -m1 '^Name=' "$f" 2>/dev/null | cut -d= -f2-)
 			[ -n "$name" ] && printf '%s\n' "$name"
 		done
 	done
 	dmenu_path
-} | sort -u | dmenu $DMENU_OPTS -p 'Run:' | ${SHELL:-/bin/sh}
+} | awk '!seen[$0]++' | dmenu "$@" -p 'Run:' | {
+	read -r cmd || exit 0
+	[ -n "$cmd" ] && exec ${SHELL:-/bin/sh} -c "$cmd"
+}
