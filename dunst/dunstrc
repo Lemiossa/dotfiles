@@ -7,7 +7,7 @@
     frame_width = 2
     frame_color = "#d3869b"
     separator_color = frame
-    font = JetBrainsMono Nerd Font Mono 12
+    font = JetBrainsMono Nerd Font Mono 11
     markup = full
     format = "<b>%s</b>\n%b"
     alignment = left

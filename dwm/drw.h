@@ -27,6 +27,7 @@ typedef struct {
 	GC gc;
 	Clr *scheme;
 	Fnt *fonts;
+	Fnt *symfont;   /* fonte alternativa para ícones Nerd Font (PUA) */
 } Drw;
 
 /* Drawable abstraction */
@@ -53,6 +54,7 @@ void drw_cur_free(Drw *drw, Cur *cursor);
 
 /* Drawing context manipulation */
 void drw_setfontset(Drw *drw, Fnt *set);
+int drw_setsymfont(Drw *drw, const char *fontname);
 void drw_setscheme(Drw *drw, Clr *scm);
 
 /* Drawing functions */

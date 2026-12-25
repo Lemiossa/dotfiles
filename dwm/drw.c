@@ -85,6 +85,7 @@ drw_free(Drw *drw)
 	XFreePixmap(drw->dpy, drw->drawable);
 	XFreeGC(drw->dpy, drw->gc);
 	drw_fontset_free(drw->fonts);
+	drw_fontset_free(drw->symfont);
 	free(drw);
 }
 
@@ -227,11 +228,38 @@ drw_setfontset(Drw *drw, Fnt *set)
 		drw->fonts = set;
 }
 
+int
+drw_setsymfont(Drw *drw, const char *fontname)
+{
+	if (!drw)
+		return 0;
+	if (drw->symfont) {
+		drw_fontset_free(drw->symfont);
+		drw->symfont = NULL;
+	}
+	if (!fontname || !*fontname)
+		return 1;
+	if (!(drw->symfont = xfont_create(drw, fontname, NULL))) {
+		fprintf(stderr, "error, cannot load icon font from name: '%s'\n", fontname);
+		return 0;
+	}
+	return 1;
+}
+
 void
 drw_setscheme(Drw *drw, Clr *scm)
 {
 	if (drw)
 		drw->scheme = scm;
+}
+
+/* Private Use Areas usadas pelos ícones Nerd Font */
+static int
+is_icon(long cp)
+{
+	return (cp >= 0xe000 && cp <= 0xf8ff) ||
+	       (cp >= 0xf0000 && cp <= 0xffffd) ||
+	       (cp >= 0x100000 && cp <= 0x10fffd);
 }
 
 void
@@ -291,7 +319,9 @@ drw_text(Drw *drw, int x, int y, unsigned int w, unsigned int h, unsigned int lp
 		nextfont = NULL;
 		while (*text) {
 			utf8charlen = utf8decode(text, &utf8codepoint, &utf8err);
-			for (curfont = drw->fonts; curfont; curfont = curfont->next) {
+			for (curfont = (drw->symfont && is_icon(utf8codepoint))
+			                 ? drw->symfont : drw->fonts;
+			     curfont; curfont = curfont->next) {
 				charexists = charexists || XftCharExists(drw->dpy, curfont->xfont, utf8codepoint);
 				if (charexists) {
 					drw_font_getexts(curfont, text, utf8charlen, &tmpw, NULL);
