@@ -1,0 +1,12 @@
+#!/bin/sh
+# Menu de energia via dmenu (tema roxo/gruvbox)
+choice=$(printf 'Bloquear\nSair do DWM\nSuspender\nReiniciar\nDesligar' | dmenu -i -p 'Power:' \
+	-nb '#282828' -nf '#ebdbb2' -sb '#d3869b' -sf '#282828')
+
+case "$choice" in
+	Bloquear)       command -v slock >/dev/null 2>&1 && slock ;;
+	"Sair do DWM")  pkill -TERM dwm ;;
+	Suspender)      loginctl suspend 2>/dev/null || systemctl suspend 2>/dev/null || doas zzz ;;
+	Reiniciar)      loginctl reboot 2>/dev/null || systemctl reboot 2>/dev/null || doas reboot ;;
+	Desligar)       loginctl poweroff 2>/dev/null || systemctl poweroff 2>/dev/null || doas poweroff ;;
+esac

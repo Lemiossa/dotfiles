@@ -1,0 +1,10 @@
+#!/bin/sh
+
+# Carrega recursos X (cores, fontes, cursor)
+[ -f "$HOME/.Xresources" ] && xrdb -merge "$HOME/.Xresources"
+
+# Exporta PATH para scripts do repositório
+export PATH="$HOME/.local/bin:$HOME/suckless/scripts:$PATH"
+
+slstatus &
+exec dwm

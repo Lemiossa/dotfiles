@@ -1,0 +1,16 @@
+#!/bin/sh
+# Controle de brilho via brightnessctl
+# Uso: brightness up|down
+
+case "${1:-}" in
+	up)   brightnessctl set +5% ;;
+	down) brightnessctl set 5%- ;;
+	*)    printf 'Uso: %s up|down\n' "$0" >&2; exit 1 ;;
+esac
+
+if command -v notify-send >/dev/null 2>&1; then
+	max=$(brightnessctl max 2>/dev/null || echo 1)
+	cur=$(brightnessctl get 2>/dev/null || echo 0)
+	pct=$((cur * 100 / max))
+	notify-send -r 9992 -a brightness "Brilho" "$pct%"
+fi

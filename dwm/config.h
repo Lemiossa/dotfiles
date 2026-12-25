@@ -60,7 +60,7 @@ static const Layout layouts[] = {
 
 /* commands */
 static char dmenumon[8]; /* component of dmenucmd, manipulated in spawn() */
-static const char *dmenucmd[] = { "dmenu_run", "-m", dmenumon, "-fn", dmenufont, "-nb", col_bg, "-nf", col_fg, "-sb", col_purple, "-sf", col_bg, NULL };
+static const char *dmenucmd[] = { "/bin/sh", "-c", "$HOME/suckless/scripts/dmenu_run_desktop", NULL };
 static const char *termcmd[]  = { "st", NULL };
 
 static const Key keys[] = {
@@ -100,6 +100,14 @@ static const Key keys[] = {
 	TAGKEYS(                        XK_7,                      6)
 	TAGKEYS(                        XK_8,                      7)
 	TAGKEYS(                        XK_9,                      8)
+	/* mídia, brilho, screenshot e menu de energia */
+	{ 0,                            XF86XK_AudioRaiseVolume, spawn, SHCMD("$HOME/suckless/scripts/volume up") },
+	{ 0,                            XF86XK_AudioLowerVolume, spawn, SHCMD("$HOME/suckless/scripts/volume down") },
+	{ 0,                            XF86XK_AudioMute,        spawn, SHCMD("$HOME/suckless/scripts/volume mute") },
+	{ 0,                            XF86XK_MonBrightnessUp,  spawn, SHCMD("$HOME/suckless/scripts/brightness up") },
+	{ 0,                            XF86XK_MonBrightnessDown, spawn, SHCMD("$HOME/suckless/scripts/brightness down") },
+	{ 0,                            XK_Print,             spawn, SHCMD("$HOME/suckless/scripts/screenshot") },
+	{ MODKEY|ShiftMask,             XK_e,      spawn,          SHCMD("$HOME/suckless/scripts/powermenu") },
 	{ MODKEY|ShiftMask,             XK_q,      quit,           {0} },
 };
 

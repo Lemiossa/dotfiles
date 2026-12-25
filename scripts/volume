@@ -1,0 +1,15 @@
+#!/bin/sh
+# Controle de volume via pamixer (PulseAudio/PipeWire)
+# Uso: volume up|down|mute
+
+case "${1:-}" in
+	up)   pamixer -i 5 ;;
+	down) pamixer -d 5 ;;
+	mute) pamixer -t ;;
+	*)    printf 'Uso: %s up|down|mute\n' "$0" >&2; exit 1 ;;
+esac
+
+if command -v notify-send >/dev/null 2>&1; then
+	vol=$(pamixer --get-volume-human 2>/dev/null || echo "?")
+	notify-send -r 9991 -a volume "Volume" "$vol"
+fi

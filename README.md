@@ -1,149 +1,148 @@
 # Dotfiles
 
-Meus dotfiles para um setup X11 minimalista: **dwm**, **dmenu**, **st**, **slstatus** e **vim**, com paleta **gruvbox dark** e destaque em **roxo** (`#d3869b`, gruvbox *bright purple*).
+Setup X11 minimalista com **dwm**, **dmenu**, **st**, **slstatus**, **picom**, **dunst** e **vim**, em gruvbox dark com destaque em roxo (`#d3869b`).
+
+Tudo é ligado por **symlink**: você dá `git pull` no repositório e as mudanças já valem no seu `$HOME`, sem duplicar arquivos no disco.
 
 ## Estrutura
 
 ```text
-home/
-├── .bashrc                             # Prompt: caminho em azul, '$' em verde
-├── .vimrc                              # Vim básico (gruvbox + roxo, autoclose, indentação)
-├── .xinitrc                            # Inicia slstatus e dwm via startx
-├── .local/
-│   ├── share/dwm/autostart.sh          # Autostart do dwm (feh + wallpaper)
-│   └── share/fonts/Terminess/          # Terminess Nerd Font
-├── Pictures/Wallpapers/                # Wallpaper padrão
-└── suckless/
-    ├── dwm/                            # patches: autostart, alpha, fullgaps
-    ├── dmenu/
-    ├── st/                             # patch: gruvbox dark
-    └── slstatus/
+.
+├── dwm/                       # config.h, config.def.h, patches/ e fontes do dwm
+├── dmenu/                     # fontes do dmenu (launcher)
+├── st/                        # fontes do st (terminal, gruvbox dark)
+├── slstatus/                  # fontes do slstatus (barra de status)
+├── scripts/
+│   ├── autostart.sh           # iniciado pelo dwm (patch dwm-autostart)
+│   ├── brightness             # brightnessctl
+│   ├── volume                 # pamixer
+│   ├── screenshot             # flameshot
+│   ├── wallpaper              # feh
+│   ├── powermenu              # dmenu + loginctl/slock
+│   └── dmenu_run_desktop      # dmenu com .desktop + executáveis do PATH
+├── shell/
+│   ├── bashrc                 # prompt azul/verde + PATH
+│   └── vimrc                  # Vim básico (gruvbox/roxo, autoclose)
+├── x11/
+│   ├── xinitrc                # xrdb + slstatus + exec dwm
+│   └── Xresources             # cores gruvbox, fonte e cursor
+├── picom/picom.conf           # compositor (transparência/sombras)
+├── dunst/dunstrc              # notificações
+├── gtk/
+│   ├── settings.ini           # GTK 3
+│   └── .gtkrc-2.0             # GTK 2
+├── fonts/Terminess/           # Terminess Nerd Font
+├── wallpapers/                # great-wave-of-kanagawa-gruvbox.png
+└── install.sh                 # cria symlinks e compila suckless
 ```
 
-## Requisitos
+## Programas
 
-- **Xorg** com `startx` (`xorg`, `xorg-xinit` no Arch; `xserver-xorg`, `xinit` no Debian/Ubuntu)
-- **Compilador C** e `make` (`base-devel` no Arch; `build-essential` no Debian/Ubuntu)
-- **Headers de X11, Xinerama, Xft, Xrender, fontconfig e FreeType**, além de `pkg-config` (usado pelo `st`):
-  - Arch: `sudo pacman -S libx11 libxinerama libxft libxrender fontconfig freetype2 pkgconf`
-  - Debian/Ubuntu: `sudo apt install libx11-dev libxinerama-dev libxft-dev libxrender-dev libfontconfig1-dev libfreetype6-dev pkg-config`
-- **feh** (define o wallpaper) e **vim**
-  - Arch: `sudo pacman -S feh vim`
-  - Debian/Ubuntu: `sudo apt install feh vim`
-- Permissão para instalar em `/usr/local` (padrão nos `config.mk`), ou usar `PREFIX="$HOME/.local"` e garantir que `$HOME/.local/bin` esteja no `PATH`.
+| Programa | Função |
+| --- | --- |
+| `picom` | Compositor (transparência e sombras) |
+| `dmenu` | Launcher (com `.desktop` e executáveis do PATH) |
+| `st` (ou `alacritty`) | Terminal |
+| `dunst` | Notificações |
+| `feh` | Wallpaper |
+| `brightnessctl` | Brilho |
+| `pamixer` | Volume (PulseAudio/PipeWire) |
+| `flameshot` | Screenshots |
+| `clipmenu` | Histórico de clipboard (`clipmenud`) |
+| `udiskie` | Gerenciamento de dispositivos USB |
+| `slstatus` | Barra de status do dwm |
+| `j4-dmenu-desktop` | Opcional: launcher `.desktop` mais completo (usa `dmenu_run_desktop` se instalado) |
+
+## O que está configurado
+
+- [x] Tema GTK (`Gruvbox-Material-Dark` em `gtk/settings.ini` e `.gtkrc-2.0`)
+- [x] Tema de ícones (`Gruvbox-Material-Dark`)
+- [x] Cursor personalizado (`Adwaita`, 24px, via `Xresources`/GTK)
+- [x] Fontes (Terminess Nerd Font em dwm, dmenu, st, dunst, GTK e Xresources)
+- [x] Wallpaper (`feh` via `scripts/autostart.sh` / `scripts/wallpaper`)
+- [x] Cores do terminal (gruvbox dark em `st/config.h` e `x11/Xresources`)
+- [x] Transparência via compositor (`picom/picom.conf`)
+- [x] Configuração do dmenu (cores roxo/gruvbox + `.desktop` via `scripts/dmenu_run_desktop`)
+- [x] Configuração do slstatus (`slstatus/config.h`: wifi, cpu, ram e data/hora)
+
+> Os temas GTK/ícones e cursor precisam estar instalados no sistema para aparecerem; o repositório só guarda as configurações que os referenciam.
+
+## Requisitos (instalação manual)
+
+O `install.sh` **não usa gerenciador de pacotes** e **não instala dependências**: instale antes pelo seu gerenciador de pacotes:
+
+- Xorg + `xinit` (`startx`)
+- Compilador C, `make`, `pkg-config`
+- Headers: `libX11`, `libXinerama`, `libXft`, `libXrender`, `fontconfig`, `freetype2`
+- `feh`, `vim`, `xrdb` (xorg-apps), `slock` (opcional, para bloquear)
+- `picom`, `dunst`, `brightnessctl`, `pamixer`, `flameshot`, `clipmenu`, `udiskie`, `notify-send` (libnotify)
+- `j4-dmenu-desktop` (opcional, melhora o launcher de `.desktop`)
+- Tema GTK e tema de ícones `Gruvbox-Material-Dark` (ou ajuste `gtk/settings.ini` para o tema que você usa)
 
 ## Instalação
 
-### Forma rápida (script)
-
-**Antes de rodar, instale as dependências manualmente** (veja [Requisitos](#requisitos)): o script não usa gerenciador de pacotes.
-
-Dentro da raiz do repositório:
+Clone o repositório em algum lugar fixo (ex.: `~/Projects/dotfiles`), instale os requisitos acima e rode na raiz dele:
 
 ```sh
 ./install.sh
 ```
 
-Ele copia `home/.` para `$HOME` e compila/instala `dwm`, `dmenu`, `st` e `slstatus` de `~/suckless` (pedindo `sudo` apenas para o `make install`). Se rodar com `sudo ./install.sh`, os arquivos ainda vão para o `$HOME` do seu usuário, não para `/root`.
+O script:
+1. Cria symlinks de cada arquivo de configuração para `$HOME` (e `$HOME/.config`), mantendo **uma única cópia** no repositório; se já existir um arquivo no destino, ele é movido para `<arquivo>.bak`.
+2. Atualiza o cache de fontes (`fc-cache`).
+3. Compila e instala `dwm`, `dmenu`, `st` e `slstatus` (`sudo make install`; o `sudo` é pedido só nessa etapa). Mesmo rodando `sudo ./install.sh`, os links são criados no `$HOME` do seu usuário, nunca em `/root`.
 
-### Passo a passo manual
-
-1. Baixe/clone este repositório e entre na pasta dele:
-
-   ```sh
-   git clone <url-do-repo> ~/Projects/dotfiles
-   cd ~/Projects/dotfiles
-   ```
-
-2. Copie o conteúdo de `home/` para o seu `$HOME` (isso inclui `.vimrc`, `.xinitrc`, fontes, wallpaper, `autostart.sh` e os fontes em `~/suckless`):
-
-   ```sh
-   cp -a home/. "$HOME"/
-   ```
-
-   Se preferir não copiar os fontes dos programas, use links simbólicos apenas para os arquivos de configuração:
-
-   ```sh
-   ln -sf "$PWD/home/.vimrc" "$HOME/.vimrc"
-   ln -sf "$PWD/home/.xinitrc" "$HOME/.xinitrc"
-   mkdir -p "$HOME/.local/share/dwm"
-   ln -sf "$PWD/home/.local/share/dwm/autostart.sh" "$HOME/.local/share/dwm/autostart.sh"
-   ln -s "$PWD/home/.local/share/fonts/Terminess" "$HOME/.local/share/fonts/Terminess"
-   ln -s "$PWD/home/Pictures/Wallpapers" "$HOME/Pictures/Wallpapers"
-   ln -s "$PWD/home/suckless" "$HOME/suckless"
-   ```
-
-3. Atualize o cache de fontes para o `dwm`, `dmenu` e `st` encontrarem a Terminess Nerd Font:
-
-   ```sh
-   fc-cache -f "$HOME/.local/share/fonts"
-   ```
-
-4. Compile e instale os programas suckless:
-
-   ```sh
-   for prog in dwm dmenu st slstatus; do
-     (cd "$HOME/suckless/$prog" && sudo make clean install)
-   done
-   ```
-
-   Sem `sudo`, instale no seu usuário (e tenha `$HOME/.local/bin` no `PATH`):
-
-   ```sh
-   for prog in dwm dmenu st slstatus; do
-     (cd "$HOME/suckless/$prog" && make clean install PREFIX="$HOME/.local")
-   done
-   ```
-
-5. Inicie a sessão gráfica:
-
-   ```sh
-   startx
-   ```
-
-   O `.xinitrc` já sobe o `slstatus &` e executa `exec dwm`.
-
-## Autostart e wallpaper
-
-O `dwm` foi compilado com o patch `dwm-autostart`, que procura `autostart.sh` (e opcionalmente `autostart_blocking.sh`) nestas pastas, nesta ordem:
-
-1. `$XDG_DATA_HOME/dwm`
-2. `$HOME/.local/share/dwm`
-3. `$HOME/.dwm`
-
-O script `~/.local/share/dwm/autostart.sh` executado na inicialização define o wallpaper com `feh`:
+Depois:
 
 ```sh
-feh --bg-fill "$HOME/Pictures/Wallpapers/great-wave-of-kanagawa-gruvbox.png"
+startx
 ```
 
-Para trocar o wallpaper, substitua o arquivo em `~/Pictures/Wallpapers/` ou edite o caminho no script. O `feh` também grava `~/.fehbg`, que pode ser executado para reaplicar o fundo. Lembre-se de manter o `autostart.sh` com permissão de execução (`chmod +x`).
+Para atualizar: `git pull` no repositório (e recompile se mexeu em `config.h` de algum programa suckless).
 
-## Tema e personalização
+## Autostart
 
-- **Gruvbox dark + roxo**: fundo `#282828`, texto `#ebdbb2`, cinza `#928374` e destaque em roxo `#d3869b` na janela selecionada, bordas e seleção do `dmenu`.
-- Para mudar o destaque, edite `col_purple` em `home/suckless/dwm/config.h` (mantido em sincronia com `config.def.h`), recompile com `sudo make clean install` e reinicie o `dwm`.
-- **Fonte**: `Terminess Nerd Font` em 16px no `dwm`, `dmenu` e `st`.
-- **Prompt**: `.bashrc` com `\w` em azul e `$` em verde, seguido de reset de cor.
-- **Vim**: `.vimrc` mínimo e sem plugins — cores gruvbox/roxo, `syntax on`, números de linha, indentação de 4 espaços e autoclose de `()`, `[]`, `{}`, `""` e `''` (sem duplicar o caractere de fechamento).
+O `dwm` tem o patch `dwm-autostart`, que executa `$HOME/.local/share/dwm/autostart.sh` (link para `scripts/autostart.sh`). Ele inicia:
 
-## Atalhos principais do dwm
+- `scripts/wallpaper` (`feh --bg-fill`)
+- `picom --config ~/.config/picom/picom.conf`
+- `dunst`
+- `clipmenud`
+- `udiskie -t`
+
+O `.xinitrc` carrega `.Xresources` (`xrdb -merge`), sobe `slstatus &` e executa `exec dwm`.
+
+## dmenu com `.desktop`
+
+`Mod + p` chama `scripts/dmenu_run_desktop`:
+- Se `j4-dmenu-desktop` estiver instalado, ele é usado (lê `~/.local/share/applications` e `/usr/share/applications`, incluindo programas do usuário).
+- Caso contrário, o script monta a lista de nomes dos arquivos `.desktop` + executáveis do `PATH`, mostra no `dmenu` com as cores gruvbox/roxo e executa a escolha.
+
+## Atalhos do dwm
 
 `Mod` = `Alt` (`Mod1`)
 
 | Tecla | Ação |
 | --- | --- |
-| `Mod + Enter` | Abre o `st` |
-| `Mod + p` | Abre o `dmenu_run` |
+| `Mod + Enter` | Abre `st` |
+| `Mod + p` | Launcher (`dmenu_run_desktop`) |
 | `Mod + Shift + Enter` | Zoom (master / tela cheia) |
-| `Mod + j` / `Mod + k` | Foca a próxima / anterior janela |
-| `Mod + h` / `Mod + l` | Ajusta o tamanho da área master |
-| `Mod + i` / `Mod + d` | Aumenta / diminui janelas no master |
-| `Mod + Espaço` | Alterna janela flutuante |
+| `Mod + j` / `Mod + k` | Foca próxima / anterior janela |
+| `Mod + h` / `Mod + l` | Ajusta área master |
+| `Mod + i` / `Mod + d` | Mais / menos janelas no master |
+| `Mod + Espaço` | Alterna flutuante |
 | `Mod + Shift + Espaço` | Próximo layout |
-| `Mod + b` | Mostra/oculta a barra |
-| `Mod + -` / `Mod + =` / `Mod + Shift + =` | Ajusta/reseta os gaps |
+| `Mod + b` | Mostra/oculta barra |
+| `Mod + -` / `Mod + =` / `Mod + Shift + =` | Ajusta/reseta gaps |
 | `Mod + 1..9` / `Mod + 0` | Troca de tag / mostra todas |
+| `Mod + Shift + e` | Menu de energia (`powermenu`) |
+| `Print` | Screenshot (`flameshot gui`) |
+| `XF86AudioRaise/LowerVolume`, `XF86AudioMute` | Volume (`pamixer`) |
+| `XF86MonBrightnessUp/Down` | Brilho (`brightnessctl`) |
 | `Mod + Shift + q` | Sai do dwm |
 
-Após editar qualquer `config.h` em `~/suckless/<prog>`, rode `sudo make clean install` dentro da pasta e reinicie o `dwm` para aplicar as mudanças.
+## Personalização
+
+- **Roxo do gruvbox**: `col_purple` (`#d3869b`) em `dwm/config.h` (janela selecionada, bordas e dmenu), `dunst/dunstrc`, `picom/picom.conf`, `scripts/dmenu_run_desktop` e `x11/Xresources`. Para trocar o destaque, edite esses arquivos e recompile o `dwm`.
+- **Wallpaper**: coloque o arquivo em `wallpapers/` e ajuste o caminho em `scripts/wallpaper`.
+- **Tema/ícones/cursor**: `gtk/settings.ini`, `gtk/.gtkrc-2.0` e `x11/Xresources`.

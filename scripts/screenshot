@@ -1,0 +1,11 @@
+#!/bin/sh
+# Screenshot com flameshot (área interativa)
+# Uso: screenshot [full]
+
+dir="$HOME/Pictures/Screenshots"
+mkdir -p "$dir"
+
+case "${1:-}" in
+	full) flameshot full -p "$dir" ;;
+	*)    flameshot gui -p "$dir" ;;
+esac
