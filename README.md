@@ -63,7 +63,7 @@ Tudo é ligado por **symlink**: você dá `git pull` no repositório e as mudan�
 - [x] Cores do terminal (gruvbox dark em `st/config.h` e `x11/Xresources`)
 - [x] Transparência via compositor (`picom/picom.conf`)
 - [x] Configuração do dmenu (cores roxo/gruvbox + `.desktop` via `scripts/dmenu_run_desktop`)
-- [x] Configuração do slstatus (`slstatus/config.h`: wifi, cpu, ram e data/hora)
+- [x] Configuração do slstatus (`slstatus/config.h`: ícones Nerd Font Symbols — wifi, cpu, memória e relógio — e formato curto de data)
 
 > Os temas GTK/ícones e cursor precisam estar instalados no sistema para aparecerem; o repositório só guarda as configurações que os referenciam.
 
@@ -134,7 +134,7 @@ O `.xinitrc` carrega `.Xresources` (`xrdb -merge`), sobe `slstatus &` e executa 
 | `Mod + Shift + Espaço` | Próximo layout |
 | `Mod + b` | Mostra/oculta barra |
 | `Mod + -` / `Mod + =` / `Mod + Shift + =` | Ajusta/reseta gaps |
-| `Mod + 1..9` / `Mod + 0` | Troca de tag / mostra todas |
+| `Mod + 1..5` / `Mod + 0` | Troca de workspace (5 no total) / mostra todas |
 | `Mod + Shift + e` | Menu de energia (`powermenu`) |
 | `Print` | Screenshot (`flameshot gui`) |
 | `XF86AudioRaise/LowerVolume`, `XF86AudioMute` | Volume (`pamixer`) |
