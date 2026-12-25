@@ -3,7 +3,7 @@
 # Sem j4-dmenu-desktop, mapeia o nome escolhido para o Exec= do arquivo .desktop.
 set -eu
 
-FONT='JetBrainsMono Nerd Font Mono:pixelsize=14:antialias=true:autohint=true'
+FONT='JetBrainsMono Nerd Font Mono:pixelsize=16:antialias=true:autohint=true'
 
 if command -v j4-dmenu-desktop >/dev/null 2>&1; then
 	exec j4-dmenu-desktop \
