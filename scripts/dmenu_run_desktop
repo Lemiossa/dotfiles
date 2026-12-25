@@ -1,29 +1,43 @@
 #!/bin/sh
-# Launcher via dmenu (gruvbox/roxo). Mostra apps .desktop + executáveis do PATH.
+# Launcher via dmenu: mostra nomes de .desktop (sistema e usuário) + executáveis do PATH.
+# Sem j4-dmenu-desktop, mapeia o nome escolhido para o Exec= do arquivo .desktop.
+set -eu
 
-set -- -i -nb '#282828' -nf '#ebdbb2' -sb '#d3869b' -sf '#282828' \
-	-fn 'JetBrainsMono Nerd Font Mono:pixelsize=14:antialias=true:autohint=true'
+FONT='JetBrainsMono Nerd Font Mono:pixelsize=14:antialias=true:autohint=true'
 
 if command -v j4-dmenu-desktop >/dev/null 2>&1; then
-	exec j4-dmenu-desktop --dmenu="dmenu $*" --term='st'
+	exec j4-dmenu-desktop \
+		--dmenu="dmenu -i -nb '#282828' -nf '#ebdbb2' -sb '#d3869b' -sf '#282828' -fn '$FONT'" \
+		--term='st'
 fi
 
-# Fallback: nomes dos .desktop (inclui ~/.local/share/applications) + PATH
-{
-	for dir in \
-		"$HOME/.local/share/applications" \
-		/usr/local/share/applications \
-		/usr/share/applications
-	do
-		[ -d "$dir" ] || continue
-		for f in "$dir"/*.desktop; do
-			[ -f "$f" ] || continue
-			name=$(grep -m1 '^Name=' "$f" 2>/dev/null | cut -d= -f2-)
-			[ -n "$name" ] && printf '%s\n' "$name"
-		done
+map=$(mktemp)
+trap 'rm -f "$map"' EXIT HUP INT TERM
+
+for dir in \
+	"$HOME/.local/share/applications" \
+	/usr/local/share/applications \
+	/usr/share/applications
+do
+	[ -d "$dir" ] || continue
+	for f in "$dir"/*.desktop; do
+		[ -f "$f" ] || continue
+		name=$(grep -m1 '^Name=' "$f" 2>/dev/null | cut -d= -f2-)
+		exec_line=$(grep -m1 '^Exec=' "$f" 2>/dev/null | cut -d= -f2-)
+		[ -n "$name" ] && [ -n "$exec_line" ] || continue
+		printf '%s\t%s\n' "$name" "$exec_line" >> "$map"
 	done
-	dmenu_path
-} | awk '!seen[$0]++' | dmenu "$@" -p 'Run:' | {
-	read -r cmd || exit 0
-	[ -n "$cmd" ] && exec ${SHELL:-/bin/sh} -c "$cmd"
-}
+done
+
+{
+	cut -f1 "$map"
+	dmenu_path 2>/dev/null || true
+} | awk '!seen[$0]++' | dmenu -i -nb '#282828' -nf '#ebdbb2' -sb '#d3869b' -sf '#282828' \
+	-fn "$FONT" -p 'Run:' | {
+		IFS= read -r chosen || exit 0
+		[ -n "$chosen" ] || exit 0
+		cmd=$(awk -F '\t' -v n="$chosen" '$1 == n { print $2; exit }' "$map")
+		[ -n "$cmd" ] || cmd=$chosen
+		cmd=$(printf '%s' "$cmd" | sed 's/[[:space:]]*%[uUfFdDnNvcCiI][[:space:]]*//g')
+		exec ${SHELL:-/bin/sh} -c "$cmd"
+	}
