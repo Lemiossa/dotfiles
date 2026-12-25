@@ -30,6 +30,10 @@ link "$REPO/fonts/JetBrainsMono"   "$HOME_DIR/.local/share/fonts/JetBrainsMono"
 link "$REPO/wallpapers"            "$HOME_DIR/Pictures/Wallpapers"
 link "$REPO/scripts"               "$HOME_DIR/suckless/scripts"
 
+for prog in dwm dmenu st slstatus; do
+	link "$REPO/$prog" "$HOME_DIR/suckless/$prog"
+done
+
 fc-cache -f "$HOME_DIR/.local/share/fonts"
 
 for prog in dwm dmenu st slstatus; do
