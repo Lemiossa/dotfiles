@@ -7,4 +7,4 @@
 export PATH="$HOME/.local/bin:$HOME/suckless/scripts:$PATH"
 
 slstatus &
-exec dwm
+exec dbus-run-session dwm

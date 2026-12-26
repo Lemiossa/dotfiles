@@ -8,7 +8,7 @@ static const int showbar            = 1;        /* 0 means no bar */
 static const int topbar             = 1;        /* 0 means bottom bar */
 static const char *fonts[]          = { "JetBrainsMono Nerd Font Mono:pixelsize=14:antialias=true:autohint=true" };
 static const char dmenufont[]       = "JetBrainsMono Nerd Font Mono:pixelsize=14:antialias=true:autohint=true";
-static const char symfont[]         = "Symbols Nerd Font Mono:pixelsize=20:antialias=true:autohint=true"; /* ícones Nerd Font (PUA) */
+static const char symfont[]         = "Symbols Nerd Font Mono:pixelsize=16:antialias=true:autohint=true"; /* ícones Nerd Font (PUA) */
 static unsigned int baralpha        = 0xd0;
 static unsigned int borderalpha     = OPAQUE;
 static const char col_bg[]          = "#282828";
