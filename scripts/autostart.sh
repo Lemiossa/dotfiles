@@ -3,6 +3,9 @@
 # Garante que scripts/ esteja no PATH para os atalhos do dwm.
 export PATH="$HOME/.local/bin:$HOME/suckless/scripts:$PATH"
 
+# Teclado ABNT2
+setxkbmap br &
+
 # Wallpaper
 "$HOME/suckless/scripts/wallpaper" &
 
