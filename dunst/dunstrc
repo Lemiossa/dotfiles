@@ -12,26 +12,26 @@
     format = "<b>%s</b>\n%b"
     alignment = left
     icon_position = left
-    max_icon_size = 48
+    max_icon_size = 46
     corner_radius = 0
-    background = "#282828"
-    foreground = "#ebdbb2"
+    background = "#1e1e2e"
+    foreground = "#cdd6f4"
     timeout = 5
 
 [urgency_low]
-    background = "#282828"
-    foreground = "#928374"
-    frame_color = "#928374"
+    background = "#1e1e2e"
+    foreground = "#94e2d5"
+    frame_color = "#94e2d5"
     timeout = 3
 
 [urgency_normal]
-    background = "#282828"
-    foreground = "#ebdbb2"
-    frame_color = "#d3869b"
+    background = "#1e1e2e"
+    foreground = "#cdd6f4"
+    frame_color = "#cba6f7"
     timeout = 5
 
 [urgency_critical]
-    background = "#282828"
-    foreground = "#fb4934"
-    frame_color = "#fb4934"
+    background = "#1e1e2e"
+    foreground = "#f38ba8"
+    frame_color = "#f38ba8"
     timeout = 0

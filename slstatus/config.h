@@ -67,8 +67,8 @@ static const char unknown_str[] = "n/a";
 static const struct arg args[] = {
 	/* function      format          argument */
 	{ wifi_essid,    "󰖩 %s ",       "wlp3s0" },
-	{ wifi_perc,     "%s%%  ",       "wlp3s0" },
-	{ cpu_perc,      "󰻠 %s%%  ",    NULL },
-	{ ram_perc,      "󰍛 %s%%  ",    NULL },
-	{ datetime,      "󰅐 %s",        "%a %d/%m %H:%M" },
+	{ wifi_perc,     "%s%%  ",      "wlp3s0" },
+	{ cpu_perc,      "󰍛 %s%%  ",    NULL },
+	{ ram_perc,      " %s%%  ",    NULL },
+	{ datetime,      "󰅐 %s",        "%H:%M" },
 };

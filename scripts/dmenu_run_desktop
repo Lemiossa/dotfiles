@@ -7,7 +7,7 @@ FONT='JetBrainsMono Nerd Font Mono:pixelsize=14:antialias=true:autohint=true'
 
 if command -v j4-dmenu-desktop >/dev/null 2>&1; then
 	exec j4-dmenu-desktop \
-		--dmenu="dmenu -i -nb '#282828' -nf '#ebdbb2' -sb '#d3869b' -sf '#282828' -fn '$FONT'" \
+		--dmenu="dmenu -i -nb '#1e1e2e' -nf '#cdd6f4' -sb '#cba6f7' -sf '#1e1e2e' -fn '$FONT'" \
 		--term='st'
 fi
 
@@ -32,7 +32,7 @@ done
 {
 	cut -f1 "$map"
 	dmenu_path 2>/dev/null || true
-} | awk '!seen[$0]++' | dmenu -i -nb '#282828' -nf '#ebdbb2' -sb '#d3869b' -sf '#282828' \
+} | awk '!seen[$0]++' | dmenu -i -nb '#1e1e2e' -nf '#cdd6f4' -sb '#cba6f7' -sf '#1e1e2e' \
 	-fn "$FONT" -p 'Run:' | {
 		IFS= read -r chosen || exit 0
 		[ -n "$chosen" ] || exit 0

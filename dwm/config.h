@@ -8,21 +8,26 @@ static const int showbar            = 1;        /* 0 means no bar */
 static const int topbar             = 1;        /* 0 means bottom bar */
 static const char *fonts[]          = { "JetBrainsMono Nerd Font Mono:pixelsize=14:antialias=true:autohint=true" };
 static const char dmenufont[]       = "JetBrainsMono Nerd Font Mono:pixelsize=14:antialias=true:autohint=true";
-static const char symfont[]         = "Symbols Nerd Font Mono:pixelsize=16:antialias=true:autohint=true"; /* ícones Nerd Font (PUA) */
+static const char symfont[]         = "Symbols Nerd Font Mono:pixelsize=14:antialias=true:autohint=true"; /* ícones Nerd Font (PUA) */
 static unsigned int baralpha        = 0xd0;
 static unsigned int borderalpha     = OPAQUE;
-static const char col_bg[]          = "#282828";
-static const char col_fg[]          = "#ebdbb2";
-static const char col_gray[]        = "#928374";
-static const char col_purple[]      = "#d3869b"; /* gruvbox bright purple */
-static const char *colors[][3]      = {
-	/*               fg         bg         border   */
-	[SchemeNorm] = { col_fg,    col_bg,    col_gray   },
-	[SchemeSel]  = { col_bg,    col_purple, col_purple },
+static const char col_base[]        = "#1e1e2e"; 
+static const char col_mantle[]      = "#181825";
+static const char col_crust[]       = "#11111b";
+static const char col_surface0[]    = "#313244";
+static const char col_text[]        = "#cdd6f4";
+static const char col_blue[]        = "#89b4fa";
+static const char col_lavender[]    = "#b4befe";
+static const char col_purple[]      = "#cba6f7";
+
+static const char *colors[][3] = {
+    /*               fg         bg         border   */
+    [SchemeNorm] = { col_text,  col_base,  col_surface0 },
+    [SchemeSel]  = { col_base,  col_purple, col_purple },
 };
 
 /* tagging */
-static const char *tags[] = { "1", "2", "3", "4", "5" };
+static const char *tags[] = { "", "", "", "", "" };
 
 static const Rule rules[] = {
 	/* xprop(1):
@@ -32,8 +37,8 @@ static const Rule rules[] = {
 	/* class      instance    title       tags mask     isfloating   monitor */
 	{ "Gimp",     NULL,       NULL,       0,            1,           -1 },
 	{ "firefox",  NULL,       NULL,       1 << 4,       0,           -1 },
-	{ "virt-manager", NULL,   NULL,       0,            1,           -1 }, /* QEMU/KVM */
-	{ "virt-viewer",  NULL,   NULL,       0,            1,           -1 }, /* QEMU/KVM viewer */
+	{ "virt-manager", NULL,   NULL,       0,            1,           -1 }, 
+	{ "virt-viewer",  NULL,   NULL,       0,            1,           -1 },
 	{ "VirtualBox",   NULL,   NULL,       0,            1,           -1 },
 	{ "vmware",       NULL,   NULL,       0,            1,           -1 },
 	{ "feh",          NULL,   NULL,       0,            1,           -1 },
@@ -42,6 +47,7 @@ static const Rule rules[] = {
 	{ "blueman-manager", NULL, NULL,       0,            1,           -1 },
 	{ "Lxappearance", NULL,   NULL,       0,            1,           -1 },
 	{ "Nm-connection-editor", NULL, NULL, 0,            1,           -1 },
+    { "Qemu-system-i386", NULL, NULL, 0, 1, -1}, 
 };
 
 /* layout(s) */

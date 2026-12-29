@@ -47,4 +47,9 @@ if [ "$(id -u)" -eq 0 ]; then
 	done
 fi
 
+curl -fLo ~/.vim/autoload/plug.vim --create-dirs \
+    https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
+
+vim +PlugInstall +qall
+
 printf 'Pronto. Rode startx.\n'

@@ -1,5 +1,5 @@
 #!/bin/sh
 # Aplica o wallpaper com feh
-WALLPAPER="$HOME/Pictures/Wallpapers/great-wave-of-kanagawa-gruvbox.png"
+WALLPAPER="$HOME/Pictures/Wallpapers/tree.jpg"
 [ -n "${1:-}" ] && WALLPAPER="$1"
 exec feh --bg-fill "$WALLPAPER"
