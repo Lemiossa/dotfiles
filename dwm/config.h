@@ -32,6 +32,16 @@ static const Rule rules[] = {
 	/* class      instance    title       tags mask     isfloating   monitor */
 	{ "Gimp",     NULL,       NULL,       0,            1,           -1 },
 	{ "firefox",  NULL,       NULL,       1 << 4,       0,           -1 },
+	{ "virt-manager", NULL,   NULL,       0,            1,           -1 }, /* QEMU/KVM */
+	{ "virt-viewer",  NULL,   NULL,       0,            1,           -1 }, /* QEMU/KVM viewer */
+	{ "VirtualBox",   NULL,   NULL,       0,            1,           -1 },
+	{ "vmware",       NULL,   NULL,       0,            1,           -1 },
+	{ "feh",          NULL,   NULL,       0,            1,           -1 },
+	{ "sxiv",         NULL,   NULL,       0,            1,           -1 },
+	{ "pavucontrol",  NULL,   NULL,       0,            1,           -1 },
+	{ "blueman-manager", NULL, NULL,       0,            1,           -1 },
+	{ "Lxappearance", NULL,   NULL,       0,            1,           -1 },
+	{ "Nm-connection-editor", NULL, NULL, 0,            1,           -1 },
 };
 
 /* layout(s) */
