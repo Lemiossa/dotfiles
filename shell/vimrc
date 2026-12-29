@@ -13,6 +13,60 @@ call plug#begin()
 
 Plug 'catppuccin/vim', { 'as': 'catppuccin', 'branch': 'main' }
 
+" Busca difusa
+Plug 'junegunn/fzf', { 'do': { -> fzf#install() } }
+Plug 'junegunn/fzf.vim'
+
+" LSP + autocomplete (leve, sem Node)
+Plug 'prabirshrestha/vim-lsp'
+Plug 'prabirshrestha/asyncomplete.vim'
+Plug 'prabirshrestha/asyncomplete-lsp.vim'
+Plug 'mattn/vim-lsp-settings'
+
+" Edição rápida (leves e clássicos)
+Plug 'tpope/vim-surround'
+Plug 'tpope/vim-commentary'
+Plug 'tpope/vim-repeat'
+Plug 'mattn/emmet-vim'
+
+" Lint/fix assíncrono
+Plug 'dense-analysis/ale'
+
 call plug#end()
 
 colorscheme catppuccin_mocha
+
+" ===== fzf =====
+nnoremap <Leader>f :Files<CR>
+nnoremap <Leader>g :GFiles<CR>
+nnoremap <Leader>b :Buffers<CR>
+
+" ===== LSP / asyncomplete =====
+let g:lsp_diagnostics_held_cursor = 1
+augroup lsp_install
+    au!
+    autocmd User lsp_setup call lsp#register_server({
+        \ 'name': 'clangd',
+        \ 'cmd': {server_info->['clangd']},
+        \ 'whitelist': ['c', 'cpp'],
+        \ })
+    autocmd User lsp_setup call lsp#register_server({
+        \ 'name': 'pyright',
+        \ 'cmd': {server_info->[expand('/usr/bin/pyright')]},
+        \ 'whitelist': ['python'],
+        \ })
+augroup END
+
+inoremap <expr> <CR> pumvisible() ? "\<C-y>" : "\<CR>"
+inoremap <expr> <Tab> pumvisible() ? "\<C-n>" : "\<Tab>"
+inoremap <expr> <S-Tab> pumvisible() ? "\<C-p>" : "\<S-Tab>"
+
+nnoremap <Leader>d :LspDefinition<CR>
+nnoremap <Leader>r :LspReferences<CR>
+nnoremap <Leader>a :LspCodeAction<CR>
+
+" ===== ALE =====
+let g:ale_lint_on_text_changed = 0
+let g:ale_lint_on_enter = 0
+let g:ale_fix_on_save = 1
+nnoremap <Leader>e :ALEFix<CR>
