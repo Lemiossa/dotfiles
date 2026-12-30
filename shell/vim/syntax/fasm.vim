@@ -8,7 +8,7 @@ endif
 syntax case ignore
 
 " Comentários
-syntax comment fasmComment ;.*$
+syntax match fasmComment ";.*$"
 syntax region fasmComment start=";/" end="/=" contained
 
 " Strings
