@@ -5,6 +5,7 @@ set number
 set tabstop=4
 set shiftwidth=4
 set softtabstop=4
+set expandtab
 set autoindent
 filetype plugin indent on
 syntax on
@@ -80,3 +81,9 @@ let g:ale_lint_on_text_changed = 0
 let g:ale_lint_on_enter = 0
 let g:ale_fix_on_save = 1
 nnoremap <Leader>e :ALEFix<CR>
+
+" ===== Syntax =====
+augroup fasm_filetype
+    autocmd!
+    autocmd BufNewFile,BufRead *.asm,*.inc set filetype=fasm
+augroup END
