@@ -19,6 +19,8 @@ link() {
 
 link "$REPO/shell/bashrc"          "$HOME_DIR/.bashrc"
 link "$REPO/shell/vimrc"           "$HOME_DIR/.vimrc"
+link "$REPO/shell/vim/syntax"      "$HOME_DIR/.vim/syntax"
+link "$REPO/shell/vim/ftdetect"    "$HOME_DIR/.vim/ftdetect"
 link "$REPO/x11/xinitrc"           "$HOME_DIR/.xinitrc"
 link "$REPO/x11/Xresources"        "$HOME_DIR/.Xresources"
 link "$REPO/scripts/autostart.sh"  "$HOME_DIR/.local/share/dwm/autostart.sh"

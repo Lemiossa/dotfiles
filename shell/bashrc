@@ -7,5 +7,7 @@ case ":$PATH:" in
 	*) PATH="$HOME/suckless/scripts:$PATH" ;;
 esac
 
+alias ls='ls --color=auto'
+
 # Exporta variáveis de tema/GTK
 export GTK_THEME=Gruvbox-Material-Dark

@@ -82,6 +82,7 @@ O `install.sh` **não usa gerenciador de pacotes** e **não instala dependência
 | `slstatus` | `x11/xinitrc` | barra de status (compilado por este repo) |
 | `dwm` | `x11/xinitrc` | window manager (compilado por este repo) |
 | `/bin/sh` (POSIX shell) | scripts, keybinds, `install.sh` | usado em todos os scripts |
+| `setxkbmap` (`xorg-setxkbmap`/x11-apps) | `scripts/autostart.sh` | define o teclado ABNT2 na inicialização |
 
 ### Compilação dos suckless (`dwm`, `dmenu`, `st`, `slstatus`)
 
@@ -98,6 +99,7 @@ O `install.sh` **não usa gerenciador de pacotes** e **não instala dependência
 | `libutil`/`libm`/`librt` | st | linkadas pelo `st` (normalmente na glibc) |
 | `ncurses` (`tic`) | `st` (`make install`) | instala a entrada de terminfo (`tic -sx st.info`) |
 | `sudo` | `install.sh` | só na etapa `make install` |
+| `curl` | `install.sh` | baixa o `vim-plug` para o Vim |
 
 ### Programas usados pelos dotfiles
 
