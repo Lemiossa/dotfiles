@@ -5,7 +5,7 @@
     origin = top-right
     offset = 10x40
     frame_width = 2
-    frame_color = "#d3869b"
+    frame_color = "#6c71c4"
     separator_color = frame
     font = JetBrainsMono Nerd Font Mono 11
     markup = full
@@ -14,24 +14,24 @@
     icon_position = left
     max_icon_size = 46
     corner_radius = 0
-    background = "#1e1e2e"
-    foreground = "#cdd6f4"
+    background = "#002b36"
+    foreground = "#839496"
     timeout = 5
 
 [urgency_low]
-    background = "#1e1e2e"
-    foreground = "#94e2d5"
-    frame_color = "#94e2d5"
+    background = "#002b36"
+    foreground = "#2aa198"
+    frame_color = "#2aa198"
     timeout = 3
 
 [urgency_normal]
-    background = "#1e1e2e"
-    foreground = "#cdd6f4"
-    frame_color = "#cba6f7"
+    background = "#002b36"
+    foreground = "#839496"
+    frame_color = "#6c71c4"
     timeout = 5
 
 [urgency_critical]
-    background = "#1e1e2e"
-    foreground = "#f38ba8"
-    frame_color = "#f38ba8"
+    background = "#002b36"
+    foreground = "#dc322f"
+    frame_color = "#dc322f"
     timeout = 0

@@ -1,4 +1,4 @@
-" Configuração básica do Vim — gruvbox dark com destaque em roxo
+" Configuração básica do Vim — solarized dark com destaque em roxo
 
 set background=dark
 set number
@@ -14,7 +14,7 @@ set laststatus=2
 
 call plug#begin()
 
-Plug 'catppuccin/vim', { 'as': 'catppuccin', 'branch': 'main' }
+Plug 'altercation/vim-colors-solarized'
 
 " Busca difusa
 Plug 'junegunn/fzf', { 'do': { -> fzf#install() } }
@@ -40,11 +40,13 @@ Plug 'itchyny/lightline.vim'
 
 call plug#end()
 
-let g:catppuccin_flavour = "mocha"
-colorscheme catppuccin
+let g:solarized_termcolors = 256
+let g:solarized_contrast = "high"
+let g:solarized_visibility = "high"
+colorscheme solarized
 
 let g:lightline = {
-      \ 'colorscheme': 'catppuccin',
+      \ 'colorscheme': 'solarized',
       \ }
 
 " ===== fzf =====

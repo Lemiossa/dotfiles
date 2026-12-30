@@ -1,6 +1,6 @@
 # Dotfiles
 
-Setup X11 minimalista com **dwm**, **dmenu**, **st**, **slstatus**, **picom**, **dunst** e **vim**, em gruvbox dark com destaque em roxo (`#d3869b`).
+Setup X11 minimalista com **dwm**, **dmenu**, **st**, **slstatus**, **picom**, **dunst** e **vim**, em **solarized dark** com destaque em roxo (violet `#6c71c4`).
 
 Tudo é ligado por **symlink**: você dá `git pull` no repositório e as mudanças já valem no seu `$HOME`, sem duplicar arquivos no disco.
 
@@ -10,7 +10,7 @@ Tudo é ligado por **symlink**: você dá `git pull` no repositório e as mudan�
 .
 ├── dwm/                       # config.h, config.def.h, patches/ e fontes do dwm
 ├── dmenu/                     # fontes do dmenu (launcher)
-├── st/                        # fontes do st (terminal, gruvbox dark)
+├── st/                        # fontes do st (terminal, solarized dark)
 ├── slstatus/                  # fontes do slstatus (barra de status)
 ├── scripts/
 │   ├── autostart.sh           # iniciado pelo dwm (patch dwm-autostart)
@@ -22,10 +22,10 @@ Tudo é ligado por **symlink**: você dá `git pull` no repositório e as mudan�
 │   └── dmenu_run_desktop      # dmenu com .desktop + executáveis do PATH
 ├── shell/
 │   ├── bashrc                 # prompt azul/verde + PATH
-│   └── vimrc                  # Vim básico (gruvbox/roxo, autoclose)
+│   └── vimrc                  # Vim básico (solarized/roxo, autoclose)
 ├── x11/
 │   ├── xinitrc                # xrdb + slstatus + dbus-run-session dwm
-│   └── Xresources             # cores gruvbox, fonte e cursor
+│   └── Xresources             # cores solarized, fonte e cursor
 ├── picom/picom.conf           # compositor (transparência/sombras)
 ├── dunst/dunstrc              # notificações
 ├── gtk/
@@ -33,7 +33,7 @@ Tudo é ligado por **symlink**: você dá `git pull` no repositório e as mudan�
 │   └── .gtkrc-2.0             # GTK 2
 ├── fonts/JetBrainsMono/       # JetBrains Mono Nerd Font (texto)
 ├── fonts/SymbolsNerdFont/     # Symbols Nerd Font (ícones maiores no dwm)
-├── wallpapers/                # great-wave-of-kanagawa-gruvbox.png
+├── wallpapers/                # solarized-purple.png
 └── install.sh                 # cria symlinks e compila suckless
 ```
 
@@ -61,9 +61,9 @@ Tudo é ligado por **symlink**: você dá `git pull` no repositório e as mudan�
 - [x] Cursor personalizado (`Adwaita`, 24px, via `Xresources`/GTK)
 - [x] Fontes (JetBrains Mono Nerd Font 14px para texto em dwm, dmenu, st, dunst, GTK e Xresources; Symbols Nerd Font 16px só para os ícones da barra do dwm via `symfont`/`drw_setsymfont`)
 - [x] Wallpaper (`feh` via `scripts/autostart.sh` / `scripts/wallpaper`)
-- [x] Cores do terminal (gruvbox dark em `st/config.h` e `x11/Xresources`)
+- [x] Cores do terminal (solarized dark em `st/config.h` e `x11/Xresources`)
 - [x] Transparência via compositor (`picom/picom.conf`)
-- [x] Configuração do dmenu (cores roxo/gruvbox + `.desktop` via `scripts/dmenu_run_desktop`)
+- [x] Configuração do dmenu (cores solarized roxo + `.desktop` via `scripts/dmenu_run_desktop`)
 - [x] Configuração do slstatus (`slstatus/config.h`: ícones Nerd Font Symbols — wifi, cpu, memória e relógio — e formato curto de data)
 
 > Os temas GTK/ícones e cursor precisam estar instalados no sistema para aparecerem; o repositório só guarda as configurações que os referenciam.
@@ -128,8 +128,8 @@ O `install.sh` **não usa gerenciador de pacotes** e **não instala dependência
 | --- | --- | --- |
 | JetBrains Mono Nerd Font | dwm, dmenu, st, dunst, GTK, Xresources | **incluída** em `fonts/JetBrainsMono/` (symlink + `fc-cache` pelo `install.sh`) |
 | Symbols Nerd Font Mono | dwm (`symfont`, ícones da barra) | **incluída** em `fonts/SymbolsNerdFont/` |
-| Tema GTK `Gruvbox-Material-Dark` | `gtk/settings.ini`, `gtk/.gtkrc-2.0` | precisa estar instalado no sistema |
-| Tema de ícones `Gruvbox-Material-Dark` | `gtk/settings.ini`, `gtk/.gtkrc-2.0` | precisa estar instalado no sistema |
+| Tema GTK `Adwaita` | `gtk/settings.ini`, `gtk/.gtkrc-2.0` | normalmente já presente |
+| Tema de ícones `Adwaita` | `gtk/settings.ini`, `gtk/.gtkrc-2.0` | normalmente já presente |
 | Cursor `Adwaita` | `gtk/*`, `x11/Xresources` | normalmente já presente |
 
 ### Observações
@@ -176,7 +176,7 @@ O `.xinitrc` carrega `.Xresources` (`xrdb -merge`), sobe `slstatus &` e executa 
 
 `Mod + p` chama `scripts/dmenu_run_desktop`:
 - Se `j4-dmenu-desktop` estiver instalado, ele é usado (lê `~/.local/share/applications` e `/usr/share/applications`, incluindo programas do usuário).
-- Caso contrário, o script monta a lista de nomes dos arquivos `.desktop` + executáveis do `PATH`, mostra no `dmenu` com as cores gruvbox/roxo e executa a escolha.
+- Caso contrário, o script monta a lista de nomes dos arquivos `.desktop` + executáveis do `PATH`, mostra no `dmenu` com as cores solarized roxo e executa a escolha.
 
 ## Atalhos do dwm
 
@@ -203,6 +203,6 @@ O `.xinitrc` carrega `.Xresources` (`xrdb -merge`), sobe `slstatus &` e executa 
 
 ## Personalização
 
-- **Roxo do gruvbox**: `col_purple` (`#d3869b`) em `dwm/config.h` (janela selecionada, bordas e dmenu), `dunst/dunstrc`, `picom/picom.conf`, `scripts/dmenu_run_desktop` e `x11/Xresources`. Para trocar o destaque, edite esses arquivos e recompile o `dwm`.
+- **Roxo do solarized**: `col_purple` (`#6c71c4`) em `dwm/config.h` (janela selecionada, bordas e dmenu), `dunst/dunstrc`, `picom/picom.conf`, `scripts/dmenu_run_desktop`, `scripts/powermenu` e `x11/Xresources`. Para trocar o destaque, edite esses arquivos e recompile o `dwm`.
 - **Wallpaper**: coloque o arquivo em `wallpapers/` e ajuste o caminho em `scripts/wallpaper`.
 - **Tema/ícones/cursor**: `gtk/settings.ini`, `gtk/.gtkrc-2.0` e `x11/Xresources`.

@@ -11,18 +11,16 @@ static const char dmenufont[]       = "JetBrainsMono Nerd Font Mono:pixelsize=14
 static const char symfont[]         = "Symbols Nerd Font Mono:pixelsize=16:antialias=true:autohint=true"; /* ícones Nerd Font (PUA) */
 static unsigned int baralpha        = 0xd0;
 static unsigned int borderalpha     = OPAQUE;
-static const char col_base[]        = "#1e1e2e"; 
-static const char col_mantle[]      = "#181825";
-static const char col_crust[]       = "#11111b";
-static const char col_surface0[]    = "#313244";
-static const char col_text[]        = "#cdd6f4";
-static const char col_blue[]        = "#89b4fa";
-static const char col_lavender[]    = "#b4befe";
+static const char col_base[]        = "#002b36";
+static const char col_surface0[]    = "#073642";
+static const char col_text[]        = "#839496";
+static const char col_blue[]        = "#268bd2";
+static const char col_purple[]      = "#6c71c4";
 
 static const char *colors[][3] = {
     /*               fg         bg         border   */
     [SchemeNorm] = { col_text,  col_base,  col_surface0 },
-    [SchemeSel]  = { col_base,  col_blue,  col_blue },
+    [SchemeSel]  = { col_base,  col_purple, col_purple },
 };
 
 /* tagging */

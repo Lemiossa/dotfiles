@@ -96,24 +96,24 @@ unsigned int tabspaces = 8; /* must be > 0 */
 /* Terminal colors (16 first used in escape sequence) */
 static const char *colorname[] = {
     /* 8 normal colors */
-    [0] = "#1e1e2e", /* black / base */
-    [1] = "#f38ba8", /* red */
-    [2] = "#a6e3a1", /* green */
-    [3] = "#f9e2af", /* yellow */
-    [4] = "#89b4fa", /* blue */
-    [5] = "#f5c2e7", /* magenta */
-    [6] = "#94e2d5", /* cyan */
-    [7] = "#bac2de", /* white */
+    [0] = "#002b36", /* black / base03 */
+    [1] = "#dc322f", /* red */
+    [2] = "#859900", /* green */
+    [3] = "#b58900", /* yellow */
+    [4] = "#268bd2", /* blue */
+    [5] = "#d33682", /* magenta */
+    [6] = "#2aa198", /* cyan */
+    [7] = "#93a1a1", /* white / base1 */
 
     /* 8 bright colors */
-    [8]  = "#585b70", /* bright black */
-    [9]  = "#f38ba8", /* bright red */
-    [10] = "#a6e3a1", /* bright green */
-    [11] = "#f9e2af", /* bright yellow */
-    [12] = "#89b4fa", /* bright blue */
-    [13] = "#f5c2e7", /* bright magenta */
-    [14] = "#94e2d5", /* bright cyan */
-    [15] = "#cdd6f4", /* bright white / text */
+    [8]  = "#073642", /* bright black / base02 */
+    [9]  = "#dc322f", /* bright red */
+    [10] = "#859900", /* bright green */
+    [11] = "#b58900", /* bright yellow */
+    [12] = "#268bd2", /* bright blue */
+    [13] = "#6c71c4", /* bright magenta / violet (roxo destaque) */
+    [14] = "#2aa198", /* bright cyan */
+    [15] = "#fdf6e3", /* bright white / base3 */
 };
 
 /*

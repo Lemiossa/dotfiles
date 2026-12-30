@@ -1,7 +1,7 @@
 #!/bin/sh
 # Menu de energia via dmenu (tema roxo/gruvbox)
 choice=$(printf 'Bloquear\nSair do DWM\nSuspender\nReiniciar\nDesligar' | dmenu -i -p 'Power:' \
-	-nb '#282828' -nf '#ebdbb2' -sb '#d3869b' -sf '#282828')
+	-nb '#002b36' -nf '#839496' -sb '#6c71c4' -sf '#002b36')
 
 case "$choice" in
 	Bloquear)       command -v slock >/dev/null 2>&1 && slock ;;
